@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传声筒 · Utalk 录音题脚本</title>
+<style>
+  :root { --main:#1f6feb; --bg:#f6f8fa; --card:#fff; --text:#1f2328; --muted:#656d76; --line:#d0d7de; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .btn { display:block; text-align:center; background:var(--main); color:#fff; text-decoration:none; font-weight:600; font-size:18px; padding:14px 18px; border-radius:10px; margin:10px 0 4px; }
+  .btn.ghost { background:#fff; color:var(--main); border:1px solid var(--main); font-size:15px; padding:10px; }
+  .tip { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  ol, ul { padding-left:22px; margin:6px 0; }
+  li { margin:4px 0; }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f3f6fa; width:34%; }
+  img.shot { max-width:100%; border:1px solid var(--line); border-radius:8px; }
+  a { color:var(--main); }
+  .foot { color:var(--muted); font-size:12px; margin-top:26px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>传声筒 · Utalk 录音题脚本</h1>
+  <p class="sub">版本 1.1.2 ｜ 只做录音题（跟读题、口述题），其他题型自动跳过</p>
+
+  <div class="card">
+    <a class="btn" id="dl" href="./传声筒-Utalk录音题.user.js">下载脚本（.user.js）</a>
+    <p class="tip">已装 Tampermonkey 的话，点上面按钮 → 弹出安装页 → 点「安装」即可。<br>
+    没有脚本管理器先看下面第 1 步。</p>
+    <a class="btn ghost" href="./使用说明.md">文字版使用说明</a>
+  </div>
+
+  <div class="card">
+    <h2>安装（三步）</h2>
+    <ol>
+      <li><strong>装 Tampermonkey</strong>：Edge 在扩展商店搜「Tampermonkey」点获取；Chrome 到 chromewebstore.google.com 搜「Tampermonkey」点添加。装完在扩展里把开发者模式/允许用户脚本打开。</li>
+      <li><strong>装脚本</strong>：回到本页点上面的「下载脚本」，按页面提示点「安装」。或者在 Tampermonkey 管理面板点「+」新建，把 <code>传声筒-Utalk录音题.user.js</code> 的内容全部粘进去，Ctrl+S 保存。</li>
+      <li><strong>开始用</strong>：浏览器登录 Utalk（utalk.unipus.cn）→ 我的课程 → 继续学习，进到 <code>ucontent.unipus.cn</code> 老版课程页；右上角出现「传声筒」小面板后点「开始」。</li>
+    </ol>
+    <p class="tip">脚本开头的 <code>@run-at document-start</code> 那段别改。</p>
+  </div>
+
+  <div class="card">
+    <h2>它会做什么</h2>
+    <table>
+      <tr><th>做</th><td>跟读题（一句一句跟读）、口述题（一步录完）</td></tr>
+      <tr><th>不做</th><td>选择题、选词填空、拖拽排序、填空、视频、纯听音——遇到就跳过，自动找下一道录音题</td></tr>
+      <tr><th>怎么算做完</th><td>每句喂声 → 出分 → 低于目标分重录（最多 3 次）→ 提交 → 回查服务器 pass=1 → 翻页</td></tr>
+      <tr><th>需要什么</th><td>不需要真麦克风、不用出声，脚本用页面参考音频喂进录音通道</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>面板与快捷键</h2>
+    <p>面板上能看到状态、题型、步数、最近 6 行日志；目标分默认 90，可改成 80 后点「存」。</p>
+    <p><code>Alt+Q</code> 开/停 ｜ <code>Alt+W</code> 只喂当前句 ｜ <code>Alt+S</code> 提交 ｜ <code>Alt+N</code> 下一节 ｜ <code>Alt+P</code> 暂停 ｜ <code>Alt+L</code> 重读课程表</p>
+    <p><img class="shot" src="./截图-面板.png" alt="传声筒面板截图"></p>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <ul>
+      <li><strong>右上角没有面板</strong>：确认地址是 <code>ucontent.unipus.cn/_utalk2_default/pc.html</code>；确认脚本已开启、Tampermonkey 有权限；F5 刷新；F12 看 Console 有没有 <code>[传声筒] 已注入</code>。</li>
+      <li><strong>点了开始日志不动</strong>：类型显示「跳过 / 待识别」表示这页不是录音题，它会自己翻；显示跟读题不动就按 <code>Alt+L</code> 或 F5。</li>
+      <li><strong>一直 0 分 / 反复重录</strong>：参考音频没拿到，F5 重跑；或把目标分改到 80。</li>
+      <li><strong>一提交就弹「网络不太好」</strong>：脚本会自动重点提交；实在不行手动点页面「提交」再按「下一节」。</li>
+      <li><strong>怎么确认真的过了</strong>：只看课程页右侧目录该节变成「已完成」。</li>
+    </ul>
+    <p class="tip">同一浏览器别同时开两个课程页；换账号会自动清掉上一个账号的进度。</p>
+  </div>
+
+  <p class="foot">传声筒 · Utalk 录音题脚本 ｜ <a href="./实测记录.md">实测记录</a></p>
+</div>
+</body>
+</html>
